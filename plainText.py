@@ -1,6 +1,18 @@
 class PlainText:
     text_name = ""
+    content = ""
 
-    def __init__(self, text_name):
+    def getText_name(self):
+        return self.text_name
+
+    def getContent(self):
+        return self.content
+
+    def __init__(self, text_name, content):
         self.text_name = text_name
+        self.content = content
 
+    def writing(self, target_file, text_name, content):
+        with open(target_file, "w") as f:
+            f.write(text_name + "\n")
+            f.write(content + "\n")

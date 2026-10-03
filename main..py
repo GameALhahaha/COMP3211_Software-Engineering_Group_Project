@@ -1,10 +1,24 @@
 import contact, event, plainText, task
 
 def create_new_file():
-    return open("myPIM.pim", "x")
+    open("myPIM.pim", "x")
+    print("myPIM.pim is created\n")
 
+def print_all(file):            #error check needed
+    with open(file) as f:
+        print(f.read() + "\n")
+
+"""
 c1 = str(input())
 c2 = str(input())
 c3 = str(input())
 c = contact.Contact(c1, c2, c3)
 c.printing()
+"""
+
+c1 = str(input())
+c2 = str(input())
+create_new_file()
+c = plainText.PlainText(c1, c2)
+c.writing("myPIM.pim", c.getText_name(), c.getContent())
+print_all("myPIM.pim")
