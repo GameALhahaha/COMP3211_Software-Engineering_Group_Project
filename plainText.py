@@ -12,7 +12,8 @@ class PlainText:
         self.text_name = text_name
         self.content = content
 
-    def writing(self, target_file, text_name, content):
+    def writing(self, target_file, text_name, content):     #check file exist or not
         with open(target_file, "w") as f:
-            f.write(text_name + "\n")
-            f.write(content + "\n")
+            f.write("text_name: " + text_name + ": \n" +
+                    "content: " + content + "\n")
+
