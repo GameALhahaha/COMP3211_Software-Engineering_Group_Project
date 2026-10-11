@@ -25,9 +25,20 @@ class Contact:
         self.address = address
         self.mobile_number = mobile_number
 
-    def writing(self, target_file, name, address, mobile_number):       #check file exist or not
-        with open(target_file, "w") as f:
-            f.write("Contact: \n" +
-                    "name: " + name + "\n" +
-                    "address: " + address + "\n" +
-                    "mobile_number: " + mobile_number + "\n")
+    def writing(self, target_file, name, address, mobile_number):
+        try:  # check file exist or not
+            with open(target_file, "r") as f:
+                f.close()
+        except FileNotFoundError:
+            print("File Not Found!", "\n")
+            return False
+        except Exception as e:
+            print("Other errors founded" , e, "\n")
+            return False
+        else:
+            with open(target_file, "a") as f:
+                f.write("Contact: \n" +
+                        "name: " + name + "\n" +
+                        "address: " + address + "\n" +
+                        "mobile_number: " + mobile_number + "\n")
+            return True

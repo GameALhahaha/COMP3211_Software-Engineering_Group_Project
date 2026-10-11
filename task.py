@@ -25,9 +25,37 @@ class Task:
         self.description = description
         self.deadline = deadline
 
-    def writing(self, target_file, task_name, description, deadline):       #check file exist or not
-        with open(target_file, "w") as f:
-            f.write("Task: \n" +
-                    "task_name: " + task_name + "\n" +
-                    "deadline: " + deadline + "\n" +
-                    "description: " + description + "\n")
+    def writing(self, target_file, task_name, description, deadline):
+        try:  # check file exist or not
+            with open(target_file, "r") as f:
+                f.close()
+        except FileNotFoundError:
+            print("File Not Found!", "\n")
+            return False
+        except Exception as e:
+            print("Other errors founded" , e, "\n")
+            return False
+        else:
+            with open(target_file, "a") as f:
+                f.write("Task: \n" +
+                        "task_name: " + task_name + "\n" +
+                        "deadline: " + deadline + "\n" +
+                        "description: " + description + "\n")
+            return True
+
+    def deleting(self, target_file, task_name, description, deadline):
+        try:  # check file exist or not
+            with open(target_file, "r") as f:
+                ############search function###############
+                content = f.read()
+                f.close()
+        except FileNotFoundError:
+            print("File Not Found!", "\n")
+            return False
+        except Exception as e:
+            print("Other errors founded: " , e, "\n")
+            return False
+        else:
+            with open(target_file, "w") as f:
+                f.write(content)
+            return True

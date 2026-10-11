@@ -31,13 +31,19 @@ class Event:
 
     def writing(self, target_file, event_name, description, starting_time, alarm):
         try:  #check file exist or not
-            with open(target_file, "w") as f:
-                f.write("Event: \n" +
-                        "event_name: " + event_name + "\n" +
-                        "description: " + description + "\n" +
-                        "starting_time: " + starting_time + "\n" +
-                        "alarm: " + alarm + "\n")
+            with open(target_file, "r") as f:
+                f.close()
         except FileNotFoundError:
             print("File Not Found!", "\n")
+            return False
         except Exception as e:
             print("Other errors founded" , e, "\n")
+            return False
+        else:
+            with open(target_file, "a") as f:
+                f.write("Event: \n" +
+                        "name: " + event_name + "\n" +
+                        "address: " + description + "\n" +
+                        "mobile_number: " + starting_time + "\n" +
+                        "alarm: " + alarm + "\n")
+            return True
