@@ -27,7 +27,7 @@ class Contact:
 
     def writing(self, target_file, name, address, mobile_number):
         try:  # check file exist or not
-            with open(target_file, "r") as f:
+            with open(target_file, "r") as f:       #using "w" to create file instead of "r"
                 f.close()
         except FileNotFoundError:
             print("File Not Found!", "\n")
@@ -37,8 +37,8 @@ class Contact:
             return False
         else:
             with open(target_file, "a") as f:
-                f.write("Contact: \n" +
+                f.write("Contact:\n" +
                         "name: " + name + "\n" +
                         "address: " + address + "\n" +
-                        "mobile_number: " + mobile_number + "\n")
+                        "mobile number: " + mobile_number + "\n\n")
             return True

@@ -1,0 +1,9 @@
+Contact:
+name: Bob
+address: hk
+mobile number
+
+Task:
+task name: task1
+deadline: 12/10/2026
+description: eating

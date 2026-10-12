@@ -24,6 +24,7 @@ class PlainText:
             return False
         else:
             with open(target_file, "a") as f:
-                f.write("text_name: " + text_name + ": \n" +
-                        "content: " + content + "\n")
+                f.write("Text:\n" +
+                        "text name: " + text_name + "\n" +
+                        "content: " + content + "\n\n")
             return True

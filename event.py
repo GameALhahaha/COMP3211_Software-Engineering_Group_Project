@@ -41,9 +41,9 @@ class Event:
             return False
         else:
             with open(target_file, "a") as f:
-                f.write("Event: \n" +
-                        "name: " + event_name + "\n" +
-                        "address: " + description + "\n" +
-                        "mobile_number: " + starting_time + "\n" +
-                        "alarm: " + alarm + "\n")
+                f.write("Event:\n" +
+                        "event name: " + event_name + "\n" +
+                        "description: " + description + "\n" +
+                        "starting time: " + starting_time + "\n" +
+                        "alarm: " + alarm + "\n\n")
             return True

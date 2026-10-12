@@ -37,10 +37,10 @@ class Task:
             return False
         else:
             with open(target_file, "a") as f:
-                f.write("Task: \n" +
-                        "task_name: " + task_name + "\n" +
+                f.write("Task:\n" +
+                        "task name: " + task_name + "\n" +
                         "deadline: " + deadline + "\n" +
-                        "description: " + description + "\n")
+                        "description: " + description + "\n\n")
             return True
 
     def deleting(self, target_file, task_name, description, deadline):

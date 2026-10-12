@@ -13,8 +13,25 @@ def print_all(file):
     except Exception as e:
         print("Other errors founded", e, "\n")
 
-dict_list = {}                                  #{"Contact_name": c}
-values = list(dict_list.values())
+dict_list = {}            #{"Contact_name": Contact("a","b","c")}
+key_list = list(dict_list.keys())
+record_list = list(dict_list.values())
+
+def create_new_contact(name, address, mobile_number):
+    dict_list.update({name: contact.Contact(name, address, mobile_number)})
+
+def create_new_event(event_name, description, starting_time):
+    dict_list.update({event_name: event.Event(event_name, description, starting_time)})
+
+def create_new_plain(text_name, content):
+    dict_list.update({text_name: plainText.PlainText(text_name, content)})
+
+def create_new_task(task_name, description, deadline):
+    dict_list.update({task_name: task.Task(task_name, description, deadline)})
+
+create_new_contact("Andy", "hk", "114514")
+dict_list["Andy"].printing()
+
 
 """
 c1 = str(input())
