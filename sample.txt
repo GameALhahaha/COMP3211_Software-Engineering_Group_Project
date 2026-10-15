@@ -1,7 +1,7 @@
 Contact:
 name: Bob
 address: hk
-mobile number
+mobile number: 114514
 
 Task:
 task name: task1

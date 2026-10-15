@@ -18,7 +18,11 @@ class Contact:
         self.mobile_number = mobile_number
 
     def printing(self):
-        print("Contact: ", self.name, self.address, self.mobile_number)
+        print("Contact:", "\n"
+              "name:", self.name,"\n",
+              "address:", self.address, "\n",
+              "mobile number:", self.mobile_number, "\n\n")
+        #print("Contact:\n", self.name, self.address, self.mobile_number)
 
     def update(self, name, address, mobile_number):
         self.name = name
@@ -27,7 +31,7 @@ class Contact:
 
     def writing(self, target_file, name, address, mobile_number):
         try:  # check file exist or not
-            with open(target_file, "r") as f:       #using "w" to create file instead of "r"
+            with open(target_file, "r") as f:
                 f.close()
         except FileNotFoundError:
             print("File Not Found!", "\n")
