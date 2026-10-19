@@ -12,20 +12,20 @@ class Task:
     def getDeadline(self):
         return self.deadline
 
-    def __init__(self, task_name, description, deadline):
+    def __init__(self, task_name, deadline, description):
         self.task_name = task_name
         self.description = description
         self.deadline = deadline
 
     def printing(self):
-        print("Task: ", self.task_name, self.description, self.deadline)
+        print("Task: ", self.task_name, self.deadline, self.description,)
 
-    def update(self, task_name, description, deadline):
+    def update(self, task_name, deadline, description):
         self.task_name = task_name
         self.description = description
         self.deadline = deadline
 
-    def writing(self, target_file, task_name, description, deadline):
+    def writing(self, target_file, task_name, deadline, description):
         try:  # check file exist or not
             with open(target_file, "r") as f:
                 f.close()
@@ -43,7 +43,7 @@ class Task:
                         "description: " + description + "\n\n")
             return True
 
-    def deleting(self, target_file, task_name, description, deadline):
+    def deleting(self, target_file, task_name, deadline, description):
         try:  # check file exist or not
             with open(target_file, "r") as f:
                 ############search function###############

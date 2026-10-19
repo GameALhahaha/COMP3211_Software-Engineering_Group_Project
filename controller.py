@@ -1,6 +1,11 @@
 import contact, event, plainText, task
 from datetime import datetime, date
 
+from contact import Contact
+from event import Event
+from task import Task
+
+
 def create_new_file():
     open("myPIM.pim", "x")
     print("myPIM.pim is created\n")
@@ -18,9 +23,9 @@ dict_list = {}            #{"Contact_name": Contact("a","b","c")}
 key_list = list(dict_list.keys())
 object_list = list(dict_list.values())
 
-def check_duplicate(name, dict_list):
-    for key in dict_list:
-        if dict_list[key] == name:
+def check_duplicate(name, dict_list1):
+    for key in dict_list1:
+        if dict_list1[key] == name:
             print("Duplicate name, Please change the name.\n")
             return False
     return True
@@ -37,13 +42,16 @@ def create_new_plain(text_name, content):
     if check_duplicate(text_name, dict_list):
         dict_list.update({text_name: plainText.PlainText(text_name, content)})
 
-def create_new_task(task_name, description, deadline):
+def create_new_task(task_name, deadline, description,):
     if check_duplicate(task_name, dict_list):
-        dict_list.update({task_name: task.Task(task_name, description, deadline)})
+        dict_list.update({task_name: task.Task(task_name, deadline, description)})
 
 def read_file(file):
     with open(file, "r") as f:
         content = f.read()
+    if content == "":
+        print("empty file!")
+        return
 
     blocks = content.strip().split("\n\n")
     parsed_objects = []
@@ -89,6 +97,70 @@ def read_file(file):
                 print("Fail to match!\n","Please use other files!\n")
                 return
 
+def date_search(operator, date_str, dlist):
+    # search and compare date
+    #deadline_str = "12/10/2026"
+    for y in dlist.values():
+        if isinstance(y, Task):
+            dlist_date = datetime.strptime(y.deadline, "%d/%m/%Y").date()
+            # 1. Convert string to a date object (format: Day/Month/Year -> %d/%m/%Y)
+            deadline_date = datetime.strptime(date_str, "%d/%m/%Y").date()
+            #today = date.today()
+            match operator: #################bug##############
+                case "<":
+                    if deadline_date < dlist_date:
+                        print("This task is overdue!\n")
+                        y.printing()
+                case "=":
+                    if deadline_date == dlist_date:
+                        print("The deadline is today!\n")
+                        y.printing()
+                case ">":
+                    if deadline_date > dlist_date:
+                        print("The task is upcoming.\n")
+                        y.printing()
+                case _:
+                    print("wrong operator\n")
+            return
+
+        else:
+            if isinstance(y, Event):
+                dlist_date = datetime.strptime(y.starting_time, "%d/%m/%Y").date()
+                # 1. Convert string to a date object (format: Day/Month/Year -> %d/%m/%Y)
+                deadline_date = datetime.strptime(date_str, "%d/%m/%Y").date()
+                # today = date.today()
+                match operator:
+                    case "<":
+                        if deadline_date < dlist_date:
+                            print("This task is overdue!\n")
+                            y.printing()
+                    case "=":
+                        if deadline_date == dlist_date:
+                            print("The deadline is today!\n")
+                            y.printing()
+                    case ">":
+                        if deadline_date > dlist_date:
+                            print("The task is upcoming.\n")
+                            y.printing()
+                    case _:
+                        print("wrong operator\n")
+                return
+            else:
+                print("No Task or Event record in the file\n")
+                return
+
+c1 = str(input())
+c2 = str(input())
+c3 = str(input())
+c = task.Task(c1, c2, c3)
+c.writing("sample.pim", c.getTask_name(), c.getDeadline(), c.getDescription(),)
+create_new_task(c.getTask_name(), c.getDeadline(), c.getDescription())
+print_all("sample.pim")
+date_search(">", "20/10/2026", dict_list)
+
+
+
+######################test#########################
 read_file("sample.pim")
 for x in dict_list.items():
     print(x)
@@ -96,23 +168,18 @@ for x in dict_list.values():
     x.printing()
 print_all("sample.pim")
 
-#search and compare date
-# Suppose this came from your file parser:
-deadline_str = "12/10/2026"
-# 1. Convert string to a date object (format: Day/Month/Year -> %d/%m/%Y)
-deadline_date = datetime.strptime(deadline_str, "%d/%m/%Y").date()
-# 2. Get today's date
-today = date.today()
-# 3. Compare them
-if deadline_date < today:
-    print("This task is overdue!")
-elif deadline_date == today:
-    print("The deadline is today!")
-else:
-    print("The task is upcoming.")
 
 
 
+
+"""
+c1 = str(input())
+c2 = str(input())
+c3 = str(input())
+c = contact.Contact(c1, c2, c3)
+c.writing("sample.pim", c.getName(), c.getAddress(), c.getMobile_number())
+print_all("sample.pim")
+"""
 """
 create_new_contact("Andy", "hk", "114514")
 dict_list["Andy"].printing()

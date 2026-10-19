@@ -1,9 +1,0 @@
-Contact:
-name: Bob
-address: hk
-mobile number: 114514
-
-Task:
-task name: task1
-deadline: 12/10/2026
-description: eating
