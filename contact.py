@@ -21,7 +21,7 @@ class Contact:
         print("Contact:", "\n"
               "name:", self.name,"\n",
               "address:", self.address, "\n",
-              "mobile number:", self.mobile_number, "\n\n")
+              "mobile number:", self.mobile_number, "\n")
         #print("Contact:\n", self.name, self.address, self.mobile_number)
 
     def update(self, name, address, mobile_number):

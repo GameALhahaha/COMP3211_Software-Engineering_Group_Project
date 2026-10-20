@@ -18,7 +18,7 @@ class Task:
         self.deadline = deadline
 
     def printing(self):
-        print("Task: ", self.task_name, self.deadline, self.description,)
+        print("Task: ", self.task_name, self.deadline, self.description, "\n")
 
     def update(self, task_name, deadline, description):
         self.task_name = task_name

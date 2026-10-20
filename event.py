@@ -16,20 +16,22 @@ class Event:
     def getAlarm(self):
         return self.alarm
 
-    def __init__(self, event_name, description, starting_time):
+    def __init__(self, event_name, starting_time, alarm, description):
         self.event_name = event_name
         self.description = description
         self.starting_time = starting_time
+        self.alarm = alarm
 
     def printing(self):
-        print("Event: ", self.event_name, self.description, self.starting_time)
+        print("Event: ", self.event_name, self.starting_time, self.alarm, self.description, "\n")
 
-    def update(self, event_name, description, starting_time):
+    def update(self, event_name, starting_time, alarm, description):
         self.event_name = event_name
         self.description = description
         self.starting_time = starting_time
+        self.alarm = alarm
 
-    def writing(self, target_file, event_name, description, starting_time, alarm):
+    def writing(self, target_file, event_name, starting_time, alarm, description):
         try:  #check file exist or not
             with open(target_file, "r") as f:
                 f.close()
@@ -43,7 +45,7 @@ class Event:
             with open(target_file, "a") as f:
                 f.write("Event:\n" +
                         "event name: " + event_name + "\n" +
-                        "description: " + description + "\n" +
                         "starting time: " + starting_time + "\n" +
-                        "alarm: " + alarm + "\n\n")
+                        "alarm: " + alarm + "\n" +
+                        "description: " + description + "\n\n")
             return True

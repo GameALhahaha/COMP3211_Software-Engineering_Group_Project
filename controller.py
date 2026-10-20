@@ -34,9 +34,9 @@ def create_new_contact(name, address, mobile_number):
     if check_duplicate(name, dict_list):
         dict_list.update({name: contact.Contact(name, address, mobile_number)})
 
-def create_new_event(event_name, description, starting_time):
+def create_new_event(event_name, starting_time, alarm, description):
     if check_duplicate(event_name, dict_list):
-        dict_list.update({event_name: event.Event(event_name, description, starting_time)})
+        dict_list.update({event_name: event.Event(event_name, starting_time, alarm, description)})
 
 def create_new_plain(text_name, content):
     if check_duplicate(text_name, dict_list):
@@ -97,27 +97,50 @@ def read_file(file):
                 print("Fail to match!\n","Please use other files!\n")
                 return
 
+def searching(target, dlist):
+    for x, y in dlist.items():
+        if target == x:
+            found = True
+        elif isinstance(y, contact.Contact):
+            found = target == y.getAddress() or target == y.getMobile_number()
+        elif isinstance(y, event.Event):
+            found = target in (y.getDescription() or "")
+        elif isinstance(y, plainText.PlainText):
+            found = target in (y.getContent() or "")
+        elif isinstance(y, task.Task):
+            found = target in (y.getDescription() or "")
+        else:
+            found = False
+
+        if found:
+            print("target found:")
+            y.printing()
+            return
+
+    print("target not found!\n")
+
+
 def date_search(operator, date_str, dlist):
     # search and compare date
     #deadline_str = "12/10/2026"
     for y in dlist.values():
         if isinstance(y, Task):
-            dlist_date = datetime.strptime(y.deadline, "%d/%m/%Y").date()
+            dlist_date = datetime.strptime(y.getDeadline(), "%d/%m/%Y").date()
             # 1. Convert string to a date object (format: Day/Month/Year -> %d/%m/%Y)
             deadline_date = datetime.strptime(date_str, "%d/%m/%Y").date()
             #today = date.today()
             match operator: #################bug##############
                 case "<":
                     if deadline_date < dlist_date:
-                        print("This task is overdue!\n")
+                        print("This task is overdue!")
                         y.printing()
                 case "=":
                     if deadline_date == dlist_date:
-                        print("The deadline is today!\n")
+                        print("The deadline is today!")
                         y.printing()
                 case ">":
                     if deadline_date > dlist_date:
-                        print("The task is upcoming.\n")
+                        print("The task is upcoming.")
                         y.printing()
                 case _:
                     print("wrong operator\n")
@@ -125,22 +148,22 @@ def date_search(operator, date_str, dlist):
 
         else:
             if isinstance(y, Event):
-                dlist_date = datetime.strptime(y.starting_time, "%d/%m/%Y").date()
+                dlist_date = datetime.strptime(y.getStarting_time(), "%d/%m/%Y").date()
                 # 1. Convert string to a date object (format: Day/Month/Year -> %d/%m/%Y)
                 deadline_date = datetime.strptime(date_str, "%d/%m/%Y").date()
                 # today = date.today()
                 match operator:
                     case "<":
                         if deadline_date < dlist_date:
-                            print("This task is overdue!\n")
+                            print("This task is overdue!")
                             y.printing()
                     case "=":
                         if deadline_date == dlist_date:
-                            print("The deadline is today!\n")
+                            print("The deadline is today!")
                             y.printing()
                     case ">":
                         if deadline_date > dlist_date:
-                            print("The task is upcoming.\n")
+                            print("The task is upcoming.")
                             y.printing()
                     case _:
                         print("wrong operator\n")
@@ -148,26 +171,30 @@ def date_search(operator, date_str, dlist):
             else:
                 print("No Task or Event record in the file\n")
                 return
-
+"""
 c1 = str(input())
 c2 = str(input())
 c3 = str(input())
 c = task.Task(c1, c2, c3)
 c.writing("sample.pim", c.getTask_name(), c.getDeadline(), c.getDescription(),)
 create_new_task(c.getTask_name(), c.getDeadline(), c.getDescription())
+"""
+read_file("sample.pim")
 print_all("sample.pim")
-date_search(">", "20/10/2026", dict_list)
+date_search("=", "20/10/2026", dict_list)
+searching("11111", dict_list)
 
 
 
 ######################test#########################
+"""
 read_file("sample.pim")
 for x in dict_list.items():
     print(x)
 for x in dict_list.values():
     x.printing()
 print_all("sample.pim")
-
+"""
 
 
 
