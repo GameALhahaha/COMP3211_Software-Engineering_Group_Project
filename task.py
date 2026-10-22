@@ -31,31 +31,30 @@ class Task:
                 f.close()
         except FileNotFoundError:
             print("File Not Found!", "\n")
-            return False
         except Exception as e:
             print("Other errors founded" , e, "\n")
-            return False
         else:
             with open(target_file, "a") as f:
                 f.write("Task:\n" +
                         "task name: " + task_name + "\n" +
                         "deadline: " + deadline + "\n" +
                         "description: " + description + "\n\n")
-            return True
+                print("writing done\n")
 
     def deleting(self, target_file, task_name, deadline, description):
         try:  # check file exist or not
             with open(target_file, "r") as f:
-                ############search function###############
                 content = f.read()
-                f.close()
         except FileNotFoundError:
             print("File Not Found!", "\n")
-            return False
         except Exception as e:
             print("Other errors founded: " , e, "\n")
-            return False
         else:
+            dtext = (f"Task:\n"
+                     f"task name: {task_name}\n"
+                     f"deadline: {deadline}\n"
+                     f"description: {description}\n\n")
+            updated_content = content.replace(dtext, "")
             with open(target_file, "w") as f:
-                f.write(content)
-            return True
+                f.write(updated_content)
+                print("deleting done\n")

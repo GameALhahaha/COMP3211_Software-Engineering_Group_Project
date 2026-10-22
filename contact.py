@@ -35,14 +35,30 @@ class Contact:
                 f.close()
         except FileNotFoundError:
             print("File Not Found!", "\n")
-            return False
         except Exception as e:
             print("Other errors founded" , e, "\n")
-            return False
         else:
             with open(target_file, "a") as f:
                 f.write("Contact:\n" +
                         "name: " + name + "\n" +
                         "address: " + address + "\n" +
                         "mobile number: " + mobile_number + "\n\n")
-            return True
+                print("writing done\n")
+
+    def deleting(self, target_file, name, address, mobile_number):
+        try:
+            with open(target_file, "r") as f:
+                content = f.read()
+        except FileNotFoundError:
+            print("File Not Found!", "\n")
+        except Exception as e:
+            print("Other errors founded" , e, "\n")
+        else:
+            dtext = (f"Contact:\n"
+                     f"name:: {name}\n"
+                     f"address:: {address}\n"
+                     f"mobile number: {mobile_number}\n")
+            updated_content = content.replace(dtext, "")
+            with open(target_file, "w") as f:
+                f.write(updated_content)
+                print("deleting done\n")

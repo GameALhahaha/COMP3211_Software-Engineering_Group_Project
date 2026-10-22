@@ -37,10 +37,8 @@ class Event:
                 f.close()
         except FileNotFoundError:
             print("File Not Found!", "\n")
-            return False
         except Exception as e:
             print("Other errors founded" , e, "\n")
-            return False
         else:
             with open(target_file, "a") as f:
                 f.write("Event:\n" +
@@ -48,4 +46,23 @@ class Event:
                         "starting time: " + starting_time + "\n" +
                         "alarm: " + alarm + "\n" +
                         "description: " + description + "\n\n")
-            return True
+                print("writing done\n")
+
+    def deleting(self, target_file, event_name, starting_time, alarm, description):
+        try:
+            with open(target_file, "r") as f:
+                contents = f.read()
+        except FileNotFoundError:
+            print("File Not Found!", "\n")
+        except Exception as e:
+            print("Other errors founded" , e, "\n")
+        else:
+            dtext = (f"Event:\n"
+                     f"event name: {event_name}\n"
+                     f"starting time: {starting_time}\n"
+                     f"alarm: {alarm}\n"
+                     f"description: {description}\n\n")
+            updated_content = contents.replace(dtext, "")
+            with open(target_file, "w") as f:
+                f.write(updated_content)
+                print("deleting done\n")

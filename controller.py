@@ -22,6 +22,7 @@ def print_all(file):
 dict_list = {}            #{"Contact_name": Contact("a","b","c")}
 key_list = list(dict_list.keys())
 object_list = list(dict_list.values())
+target_file = "sample.pim"
 
 def check_duplicate(name, dict_list1):
     for key in dict_list1:
@@ -30,21 +31,53 @@ def check_duplicate(name, dict_list1):
             return False
     return True
 
+def create_contact(name, address, mobile_number):
+    if check_duplicate(name, dict_list):
+        dict_list.update({name: contact.Contact(name, address, mobile_number)})
+    else:
+        print("fail to create new contact\n")
 def create_new_contact(name, address, mobile_number):
     if check_duplicate(name, dict_list):
         dict_list.update({name: contact.Contact(name, address, mobile_number)})
+        dict_list[name].writing(target_file, name, address, mobile_number)
+    else:
+        print("fail to create new contact\n")
 
-def create_new_event(event_name, starting_time, alarm, description):
+def create_event(event_name, starting_time, alarm, description):
     if check_duplicate(event_name, dict_list):
         dict_list.update({event_name: event.Event(event_name, starting_time, alarm, description)})
+    else:
+        print("fail to create new event\n")
+def create_new_event(event_name, starting_time, alarm, description):
+    if check_duplicate(name, dict_list):
+        dict_list.update({name: event.Event(event_name, starting_time, alarm, description)})
+        dict_list[event_name].writing(target_file, event_name, starting_time, alarm, description)
+    else:
+        print("fail to create new event\n")
 
+def create_plain(text_name, content):
+    if check_duplicate(text_name, dict_list):
+        dict_list.update({text_name: plainText.PlainText(text_name, content)})
+    else:
+        print("fail to create new plaintext\n")
 def create_new_plain(text_name, content):
     if check_duplicate(text_name, dict_list):
         dict_list.update({text_name: plainText.PlainText(text_name, content)})
+        dict_list[text_name].writing(target_file, text_name, content)
+    else:
+        print("fail to create new plaintext\n")
 
-def create_new_task(task_name, deadline, description,):
+def create_task(task_name, deadline, description,):
     if check_duplicate(task_name, dict_list):
         dict_list.update({task_name: task.Task(task_name, deadline, description)})
+    else:
+        print("fail to create new task\n")
+def create_new_task(task_name, deadline, description):
+    if check_duplicate(task_name, dict_list):
+        dict_list.update({task_name: task.Task(task_name, deadline, description)})
+        dict_list[task_name].writing(target_file, task_name, deadline, description)
+    else:
+        print("fail to create new task\n")
 
 def read_file(file):
     with open(file, "r") as f:
@@ -86,13 +119,13 @@ def read_file(file):
         first_value = dlist[0]
         match first_value:
             case "Contact":
-                create_new_contact(dlist[1], dlist[2], dlist[3])
+                create_contact(dlist[1], dlist[2], dlist[3])
             case "Event":
-                create_new_event(dlist[1], dlist[2], dlist[3], dlist[4])
+                create_event(dlist[1], dlist[2], dlist[3], dlist[4])
             case "PlainText":
-                create_new_plain(dlist[1], dlist[2])
+                create_plain(dlist[1], dlist[2])
             case "Task":
-                create_new_task(dlist[1], dlist[2], dlist[3])
+                create_task(dlist[1], dlist[2], dlist[3])
             case _:
                 print("Fail to match!\n","Please use other files!\n")
                 return
@@ -118,7 +151,6 @@ def searching(target, dlist):
             return
 
     print("target not found!\n")
-
 
 def date_search(operator, date_str, dlist):
     # search and compare date
@@ -171,19 +203,20 @@ def date_search(operator, date_str, dlist):
             else:
                 print("No Task or Event record in the file\n")
                 return
-"""
+
+
 c1 = str(input())
 c2 = str(input())
 c3 = str(input())
 c = task.Task(c1, c2, c3)
-c.writing("sample.pim", c.getTask_name(), c.getDeadline(), c.getDescription(),)
+#c.writing("sample.pim", c.getTask_name(), c.getDeadline(), c.getDescription(),)
 create_new_task(c.getTask_name(), c.getDeadline(), c.getDescription())
-"""
-read_file("sample.pim")
-print_all("sample.pim")
-date_search("=", "20/10/2026", dict_list)
+read_file(target_file)
+#print_all(target_file)
+date_search("<", "20/10/2026", dict_list) ###why bug###
 searching("11111", dict_list)
-
+ii = input()
+c.deleting(target_file, c1, c2, c3)
 
 
 ######################test#########################
