@@ -45,7 +45,7 @@ class Contact:
                         "mobile number: " + mobile_number + "\n\n")
                 print("writing done\n")
 
-    def deleting(self, target_file, name, address, mobile_number):
+    def deleting(self, target_file):
         try:
             with open(target_file, "r") as f:
                 content = f.read()
@@ -55,9 +55,9 @@ class Contact:
             print("Other errors founded" , e, "\n")
         else:
             dtext = (f"Contact:\n"
-                     f"name:: {name}\n"
-                     f"address:: {address}\n"
-                     f"mobile number: {mobile_number}\n")
+                     f"name:: {self.name}\n"
+                     f"address:: {self.address}\n"
+                     f"mobile number: {self.mobile_number}\n")
             updated_content = content.replace(dtext, "")
             with open(target_file, "w") as f:
                 f.write(updated_content)

@@ -12,6 +12,9 @@ class PlainText:
         self.text_name = text_name
         self.content = content
 
+    def printing(self):
+        print("Text: ", self.text_name, self.content, "\n")
+
     def writing(self, target_file, text_name, content):
         try:  # check file exist or not
             with open(target_file, "r") as f:
@@ -27,7 +30,7 @@ class PlainText:
                         "content: " + content + "\n\n")
                 print("writing done\n")
 
-    def deleting(self, target_file, text_name, content):
+    def deleting(self, target_file):
         try:
             with open(target_file, "r") as f:
                 content = f.read()
@@ -37,8 +40,8 @@ class PlainText:
             print("Other errors founded" , e, "\n")
         else:
             dtext = (f"Text:\n"
-                     f"text name: {text_name}\n"
-                     f"content: {content}\n\n")
+                     f"text name: {self.text_name}\n"
+                     f"content: {self.content}\n\n")
             updated_content = content.replace(dtext, "")
             with open(target_file, "w") as f:
                 f.write(updated_content)

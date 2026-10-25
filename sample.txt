@@ -1,0 +1,17 @@
+create task 1 2 3
+create event 1 2 3 4
+create text 1 2
+create contact 1 2 3
+
+search "target words"
+
+print "target name"
+print all
+
+delete "target name"
+
+load "target file"
+
+update "target name"
+
+quit

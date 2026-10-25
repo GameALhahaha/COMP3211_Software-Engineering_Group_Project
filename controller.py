@@ -13,11 +13,21 @@ def create_new_file():
 def print_all(file):
     try: #error check needed
         with open(file, "r") as f:
+            print("result:\n")
             print(f.read() + "\n")
     except FileNotFoundError:
         print("File Not Found!", "\n")
     except Exception as e:
         print("Other errors founded", e, "\n")
+
+def print_target(target, dlist):
+    for x, y in dlist.items():
+        if x == target:
+            print("result:\n")
+            y.printing()
+            return
+        else:
+            print("no such record\n")
 
 dict_list = {}            #{"Contact_name": Contact("a","b","c")}
 key_list = list(dict_list.keys())
@@ -40,6 +50,7 @@ def create_new_contact(name, address, mobile_number):
     if check_duplicate(name, dict_list):
         dict_list.update({name: contact.Contact(name, address, mobile_number)})
         dict_list[name].writing(target_file, name, address, mobile_number)
+        print("new contact created\n")
     else:
         print("fail to create new contact\n")
 
@@ -49,9 +60,10 @@ def create_event(event_name, starting_time, alarm, description):
     else:
         print("fail to create new event\n")
 def create_new_event(event_name, starting_time, alarm, description):
-    if check_duplicate(name, dict_list):
-        dict_list.update({name: event.Event(event_name, starting_time, alarm, description)})
+    if check_duplicate(event_name, dict_list):
+        dict_list.update({event_name: event.Event(event_name, starting_time, alarm, description)})
         dict_list[event_name].writing(target_file, event_name, starting_time, alarm, description)
+        print("new event created\n")
     else:
         print("fail to create new event\n")
 
@@ -64,6 +76,7 @@ def create_new_plain(text_name, content):
     if check_duplicate(text_name, dict_list):
         dict_list.update({text_name: plainText.PlainText(text_name, content)})
         dict_list[text_name].writing(target_file, text_name, content)
+        print("new plaintext created\n")
     else:
         print("fail to create new plaintext\n")
 
@@ -76,6 +89,7 @@ def create_new_task(task_name, deadline, description):
     if check_duplicate(task_name, dict_list):
         dict_list.update({task_name: task.Task(task_name, deadline, description)})
         dict_list[task_name].writing(target_file, task_name, deadline, description)
+        print("new task created\n")
     else:
         print("fail to create new task\n")
 
@@ -130,7 +144,7 @@ def read_file(file):
                 print("Fail to match!\n","Please use other files!\n")
                 return
 
-def searching(target, dlist):
+def searching(target, dlist):   ######since may need to search few times, need y.printing() after all searching######
     for x, y in dlist.items():
         if target == x:
             found = True
@@ -164,19 +178,28 @@ def date_search(operator, date_str, dlist):
             match operator: #################bug##############
                 case "<":
                     if deadline_date < dlist_date:
-                        print("This task is overdue!")
+                        print("These tasks are overdue!")
                         y.printing()
+                    else:
+                        print("No record found\n")
+                    return
                 case "=":
                     if deadline_date == dlist_date:
                         print("The deadline is today!")
                         y.printing()
+                    else:
+                        print("No record found\n")
+                    return
                 case ">":
                     if deadline_date > dlist_date:
-                        print("The task is upcoming.")
+                        print("These tasks are upcoming.")
                         y.printing()
+                    else:
+                        print("No record found\n")
+                    return
                 case _:
-                    print("wrong operator\n")
-            return
+                    print("Wrong operator\n")
+                    return
 
         else:
             if isinstance(y, Event):
@@ -189,34 +212,112 @@ def date_search(operator, date_str, dlist):
                         if deadline_date < dlist_date:
                             print("This task is overdue!")
                             y.printing()
+                        else:
+                            print("No record found\n")
+                        return
                     case "=":
                         if deadline_date == dlist_date:
                             print("The deadline is today!")
                             y.printing()
+                        else:
+                            print("No record found\n")
+                        return
                     case ">":
                         if deadline_date > dlist_date:
                             print("The task is upcoming.")
                             y.printing()
+                        else:
+                            print("No record found\n")
+                        return
                     case _:
                         print("wrong operator\n")
-                return
+                        return
             else:
                 print("No Task or Event record in the file\n")
                 return
 
+def delete_target(target): ######need to create a error class to handle error from this function and class deleting()
+    try:
+        for x, y in dict_list.items():
+            if x == target:
+                y.deleting()
+                dict_list.pop(target)
+                return
+        print("no such record\n")
 
-c1 = str(input())
-c2 = str(input())
-c3 = str(input())
-c = task.Task(c1, c2, c3)
+    except Exception as e:
+        print("errors found", e,"\n")
+
+def update_target(target, dlist):
+
+def command_handler(token):
+    if not token:
+        print("Empty command!\n")
+        return
+
+    def _need(n, usage):            #########according this#########
+        if len(token) < n:
+            print(f"Usage: {usage}\n")
+            return False
+        return True
+
+    try:
+        match token[0]:
+            case "create":
+                match token[1]:        ######change this shit to if elif#########
+                    case "task":
+                        create_new_task(token[2], token[3], token[4])
+                        return
+                    case "event":
+                        create_new_event(token[2], token[3], token[4], token[5])
+                        return
+                    case "text":
+                        create_new_plain(token[2], token[3])
+                        return
+                    case "contact":
+                        create_new_contact(token[2], token[3], token[4])
+                        return
+                    case _:
+                        print("wrong command!\n")
+                        return
+            case "search":              ########need change########
+                searching(token[1], dict_list)
+                return
+            case "print":
+                if token[1] == "all":
+                    print_all(target_file)
+                else:
+                    print_target(token[1], dict_list)
+                return
+            case "delete":
+                delete_target(token[1])
+                return
+            case _:
+                print("wrong command\n")
+                return
+    except Exception as e:
+        print("Errors found", e, "\n")
+
+
+
+
+
+
+
+
+
+#c1 = str(input())
+#c2 = str(input())
+#c3 = str(input())
+#c = task.Task(c1, c2, c3)
 #c.writing("sample.pim", c.getTask_name(), c.getDeadline(), c.getDescription(),)
-create_new_task(c.getTask_name(), c.getDeadline(), c.getDescription())
+#create_new_task(c.getTask_name(), c.getDeadline(), c.getDescription())
 read_file(target_file)
 #print_all(target_file)
 date_search("<", "20/10/2026", dict_list) ###why bug###
 searching("11111", dict_list)
-ii = input()
-c.deleting(target_file, c1, c2, c3)
+#ii = input()
+#c.deleting(target_file, c1, c2, c3)
 
 
 ######################test#########################

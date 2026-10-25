@@ -41,7 +41,7 @@ class Task:
                         "description: " + description + "\n\n")
                 print("writing done\n")
 
-    def deleting(self, target_file, task_name, deadline, description):
+    def deleting(self, target_file):
         try:  # check file exist or not
             with open(target_file, "r") as f:
                 content = f.read()
@@ -51,9 +51,9 @@ class Task:
             print("Other errors founded: " , e, "\n")
         else:
             dtext = (f"Task:\n"
-                     f"task name: {task_name}\n"
-                     f"deadline: {deadline}\n"
-                     f"description: {description}\n\n")
+                     f"task name: {self.task_name}\n"
+                     f"deadline: {self.deadline}\n"
+                     f"description: {self.description}\n\n")
             updated_content = content.replace(dtext, "")
             with open(target_file, "w") as f:
                 f.write(updated_content)
