@@ -5,6 +5,8 @@ create contact 1 2 3
 
 search "target words"
 
+search date < 26/10/2026
+
 print "target name"
 print all
 
@@ -17,4 +19,4 @@ update event "target name" 1 2 3 4
 update text "target name" 1 2
 update contact "target name" 1 2 3
 
-quit
+exit

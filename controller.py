@@ -1,5 +1,6 @@
 import contact, event, plainText, task
 from datetime import datetime, date
+import sys
 
 from contact import Contact
 from event import Event
@@ -97,7 +98,7 @@ def read_file(file):
     with open(file, "r") as f:
         content = f.read()
     if content == "":
-        print("empty file!")
+        print("empty file!\n")
         return
 
     blocks = content.strip().split("\n\n")
@@ -209,7 +210,7 @@ def date_search(operator, date_str, dlist):
                 # today = date.today()
                 match operator:
                     case "<":
-                        if deadline_date < dlist_date:
+                        if  dlist_date < deadline_date:
                             print("This task is overdue!")
                             y.printing()
                         else:
@@ -223,7 +224,7 @@ def date_search(operator, date_str, dlist):
                             print("No record found\n")
                         return
                     case ">":
-                        if deadline_date > dlist_date:
+                        if  dlist_date > deadline_date:
                             print("The task is upcoming.")
                             y.printing()
                         else:
@@ -284,7 +285,10 @@ def command_handler(token):
 
             case "search":
                 if _need(2, "search <target>"):
-                    searching(token[1], dict_list)
+                    if token[1] != "date":
+                        searching(token[1], dict_list)
+                    elif _need(4, "search <day> <operator </=/> > <dd/mm/yyyy>"):
+                        date_search(token[2], token[3], dict_list)
                 return
 
             case "print":
@@ -334,6 +338,11 @@ def command_handler(token):
                 if  _need(2, "load <target file>"):
                     read_file(token[1])
                 return
+
+            case "exit":
+                print("program exited\n")
+                sys.exit(0)
+
             case _:
                 print("wrong command!\n")
                 return
@@ -342,70 +351,16 @@ def command_handler(token):
         print("Errors found", e, "\n")
         return
 
-#c1 = str(input())
-#c2 = str(input())
-#c3 = str(input())
-#c = task.Task(c1, c2, c3)
-#c.writing("sample.pim", c.getTask_name(), c.getDeadline(), c.getDescription(),)
-#create_new_task(c.getTask_name(), c.getDeadline(), c.getDescription())
+
 read_file(target_file)
-#print_all(target_file)
-#date_search("<", "20/10/2026", dict_list) ###why bug###
-#searching("11111", dict_list)
-#ii = input()
-#c.deleting(target_file, c1, c2, c3)
+
+command_handler(["create", "event", "e1", "20/10/2026", "10/20/2026", "11111"])
 command_handler(["search","11111"])
 command_handler(["search", "22222"])
-command_handler(["delete", "ccccc"])
-command_handler(["delete", "t1"])
+#command_handler(["delete", "ccccc"]) good
+#command_handler(["delete", "t1"]) good
+command_handler(["search", "date", ">", "19/10/2026"])
+command_handler(["search", "date", "<", "19/10/2026"])
 
 
 ######################test#########################
-"""
-read_file("sample.pim")
-for x in dict_list.items():
-    print(x)
-for x in dict_list.values():
-    x.printing()
-print_all("sample.pim")
-"""
-
-
-
-
-"""
-c1 = str(input())
-c2 = str(input())
-c3 = str(input())
-c = contact.Contact(c1, c2, c3)
-c.writing("sample.pim", c.getName(), c.getAddress(), c.getMobile_number())
-print_all("sample.pim")
-"""
-"""
-create_new_contact("Andy", "hk", "114514")
-dict_list["Andy"].printing()
-"""
-"""
-c1 = str(input())
-c2 = str(input())
-c3 = str(input())
-c = contact.Contact(c1, c2, c3)
-c.printing()
-"""
-"""
-c1 = str(input())
-c2 = str(input())
-create_new_file()
-c = plainText.PlainText(c1, c2)
-c.writing("myPIM.pim", c.getText_name(), c.getContent())
-print_all("myPIM.pim")
-"""
-"""
-c1 = str(input())
-c2 = str(input())
-c3 = str(input())
-create_new_file()
-c = contact.Contact(c1, c2, c3)
-c.writing("myPIM.pim", c.getName(), c.getAddress(), c.getMobile_number())
-print_all("myPIM.pim")
-"""
