@@ -32,37 +32,12 @@ class Event:
         self.alarm = alarm
 
     def writing(self, target_file, event_name, starting_time, alarm, description):
-        try:  #check file exist or not
-            with open(target_file, "r") as f:
-                f.close()
-        except FileNotFoundError:
-            print("File Not Found!", "\n")
-        except Exception as e:
-            print("Other errors founded" , e, "\n")
-        else:
-            with open(target_file, "a") as f:
-                f.write("Event:\n" +
-                        "event name: " + event_name + "\n" +
-                        "starting time: " + starting_time + "\n" +
-                        "alarm: " + alarm + "\n" +
-                        "description: " + description + "\n\n")
-                print("writing done\n")
+        with open(target_file, "a") as f:
+            f.write("Event:\n" +
+                    "event name: " + event_name + "\n" +
+                    "starting time: " + starting_time + "\n" +
+                    "alarm: " + alarm + "\n" +
+                    "description: " + description + "\n\n")
 
     def deleting(self, target_file):
-        try:
-            with open(target_file, "r") as f:
-                contents = f.read()
-        except FileNotFoundError:
-            print("File Not Found!", "\n")
-        except Exception as e:
-            print("Other errors founded" , e, "\n")
-        else:
-            dtext = (f"Event:\n"
-                     f"event name: {self.event_name}\n"
-                     f"starting time: {self.starting_time}\n"
-                     f"alarm: {self.alarm}\n"
-                     f"description: {self.description}\n\n")
-            updated_content = contents.replace(dtext, "")
-            with open(target_file, "w") as f:
-                f.write(updated_content)
-                print("deleting done\n")
+        pass

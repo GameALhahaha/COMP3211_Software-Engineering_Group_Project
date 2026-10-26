@@ -1,23 +1,24 @@
 import contact, event, plainText, task
 from datetime import datetime, date
 import sys
+from pathlib import Path
 
 from contact import Contact
 from event import Event
 from task import Task
-
+from plainText import PlainText
 
 def create_new_file():
     open("myPIM.pim", "x")
     print("myPIM.pim is created\n")
 
 def print_all(file):
-    try: #error check needed
+    try:
         with open(file, "r") as f:
             print("result:\n")
             print(f.read() + "\n")
     except FileNotFoundError:
-        print("File Not Found!", "\n")
+        print("File Not Found!\n")
     except Exception as e:
         print("Other errors founded", e, "\n")
 
@@ -27,76 +28,86 @@ def print_target(target, dlist):
             print("result:\n")
             y.printing()
             return
-        else:
-            print("no such record\n")
+    print("no such record\n")
 
-dict_list = {}            #{"Contact_name": Contact("a","b","c")}
-key_list = list(dict_list.keys())
-object_list = list(dict_list.values())
-target_file = "sample.pim"
+dict_list = {}            
+target_file = "myPIM.pim"
+
+def save_all_to_file():
+    """Overwrites the entire file with the current dictionary state."""
+    try:
+        with open(target_file, "w") as f:
+            pass # Clear file
+        for obj in dict_list.values():
+            if isinstance(obj, Contact):
+                obj.writing(target_file, obj.getName(), obj.getAddress(), obj.getMobile_number())
+            elif isinstance(obj, Task):
+                obj.writing(target_file, obj.getTask_name(), obj.getDeadline(), obj.getDescription())
+            elif isinstance(obj, Event):
+                obj.writing(target_file, obj.getEvent_name(), obj.getStarting_time(), obj.getAlarm(), obj.getDescription())
+            elif isinstance(obj, PlainText):
+                obj.writing(target_file, obj.getText_name(), obj.getContent())
+    except Exception as e:
+        print("Error saving file:", e)
 
 def check_duplicate(name, dict_list1):
-    for key in dict_list1:
-        if dict_list1[key] == name:
-            print("Duplicate name, Please change the name.\n")
-            return False
+    if name in dict_list1:
+        print("Duplicate name, Please change the name.\n")
+        return False
     return True
 
 def create_contact(name, address, mobile_number):
     if check_duplicate(name, dict_list):
-        dict_list.update({name: contact.Contact(name, address, mobile_number)})
-    else:
-        print("fail to create new contact\n")
+        dict_list.update({name: Contact(name, address, mobile_number)})
+        return True
+    return False
+
 def create_new_contact(name, address, mobile_number):
-    if check_duplicate(name, dict_list):
-        dict_list.update({name: contact.Contact(name, address, mobile_number)})
-        dict_list[name].writing(target_file, name, address, mobile_number)
+    if create_contact(name, address, mobile_number):
+        save_all_to_file()
         print("new contact created\n")
-    else:
-        print("fail to create new contact\n")
 
 def create_event(event_name, starting_time, alarm, description):
     if check_duplicate(event_name, dict_list):
-        dict_list.update({event_name: event.Event(event_name, starting_time, alarm, description)})
-    else:
-        print("fail to create new event\n")
+        dict_list.update({event_name: Event(event_name, starting_time, alarm, description)})
+        return True
+    return False
+
 def create_new_event(event_name, starting_time, alarm, description):
-    if check_duplicate(event_name, dict_list):
-        dict_list.update({event_name: event.Event(event_name, starting_time, alarm, description)})
-        dict_list[event_name].writing(target_file, event_name, starting_time, alarm, description)
+    if create_event(event_name, starting_time, alarm, description):
+        save_all_to_file()
         print("new event created\n")
-    else:
-        print("fail to create new event\n")
 
 def create_plain(text_name, content):
     if check_duplicate(text_name, dict_list):
-        dict_list.update({text_name: plainText.PlainText(text_name, content)})
-    else:
-        print("fail to create new plaintext\n")
-def create_new_plain(text_name, content):
-    if check_duplicate(text_name, dict_list):
-        dict_list.update({text_name: plainText.PlainText(text_name, content)})
-        dict_list[text_name].writing(target_file, text_name, content)
-        print("new plaintext created\n")
-    else:
-        print("fail to create new plaintext\n")
+        dict_list.update({text_name: PlainText(text_name, content)})
+        return True
+    return False
 
-def create_task(task_name, deadline, description,):
+def create_new_plain(text_name, content):
+    if create_plain(text_name, content):
+        save_all_to_file()
+        print("new plaintext created\n")
+
+def create_task(task_name, deadline, description):
     if check_duplicate(task_name, dict_list):
-        dict_list.update({task_name: task.Task(task_name, deadline, description)})
-    else:
-        print("fail to create new task\n")
+        dict_list.update({task_name: Task(task_name, deadline, description)})
+        return True
+    return False
+
 def create_new_task(task_name, deadline, description):
-    if check_duplicate(task_name, dict_list):
-        dict_list.update({task_name: task.Task(task_name, deadline, description)})
-        dict_list[task_name].writing(target_file, task_name, deadline, description)
+    if create_task(task_name, deadline, description):
+        save_all_to_file()
         print("new task created\n")
-    else:
-        print("fail to create new task\n")
 
 def read_file(file):
-    with open(file, "r") as f:
-        content = f.read()
+    try:
+        with open(file, "r") as f:
+            content = f.read()
+    except FileNotFoundError:
+        print("File Not Found!\n")
+        return
+
     if content == "":
         print("empty file!\n")
         return
@@ -106,148 +117,126 @@ def read_file(file):
     for block in blocks:
         obj_data = {}
         lines = block.strip().split("\n")
-        #print("lines",lines)
         for line in lines:
             line = line.strip()
-            #print("line",line)
             if not line:
                 continue
             if ":" in line:
                 key, value = line.split(":", 1)
                 if value == "":
                     obj_data["Category"] = line.replace(":", "").strip()
-                #print("v",value)
-                else: obj_data[key.strip()] = value.strip()
-            else:
-                print("Error!")
-                return
-                #obj_data["Category"] = line.replace(":", "").strip()
+                else: 
+                    obj_data[key.strip()] = value.strip()
 
         parsed_objects.append(obj_data)
-        #del blocks
-        #del lines
-        #del obj_data
-    #[{'Category': 'Contact', 'name': 'Bob', 'address': 'hk', 'mobile number': '12345678'}] a list of dict
 
-    for dict in parsed_objects:
-        dlist = list(dict.values())     #[Contact, Bob, hk, 12345678]
+    for d in parsed_objects:
+        dlist = list(d.values())     
         first_value = dlist[0]
         match first_value:
             case "Contact":
                 create_contact(dlist[1], dlist[2], dlist[3])
             case "Event":
                 create_event(dlist[1], dlist[2], dlist[3], dlist[4])
-            case "PlainText":
+            case "PlainText" | "Text":
                 create_plain(dlist[1], dlist[2])
             case "Task":
                 create_task(dlist[1], dlist[2], dlist[3])
             case _:
-                print("Fail to match!\n","Please use other files!\n")
+                print("Fail to match!\n", "Please use other files!\n")
                 return
 
-def searching(target, dlist):   ######since may need to search few times, need y.printing() after all searching######
-    for x, y in dlist.items():
-        if target == x:
-            found = True
-        elif isinstance(y, contact.Contact):
-            found = target == y.getAddress() or target == y.getMobile_number()
-        elif isinstance(y, event.Event):
-            found = target in (y.getDescription() or "")
-        elif isinstance(y, plainText.PlainText):
-            found = target in (y.getContent() or "")
-        elif isinstance(y, task.Task):
-            found = target in (y.getDescription() or "")
-        else:
-            found = False
+# --- US7: Advanced Search Implementation (No Regex) ---
+def evaluate_condition(obj, condition):
+    condition = condition.strip()
+    
+    # Negation handling (e.g., !Meeting)
+    if condition.startswith("!"):
+        return not evaluate_condition(obj, condition[1:].strip())
+    
+    # Date / Time comparison handling
+    condition_lower = condition.lower()
+    fields = ["deadline", "starting_time", "alarm"]
+    
+    for field in fields:
+        if condition_lower.startswith(field):
+            # Remove the field name and any spaces
+            remainder = condition_lower[len(field):].strip()
+            
+            # Check if the next character is a comparison operator
+            if remainder and remainder[0] in ['<', '>', '=']:
+                op = remainder[0]
+                val = remainder[1:].strip() # The date or time value
+                
+                obj_val = None
+                if isinstance(obj, Task) and field == 'deadline':
+                    obj_val = obj.getDeadline()
+                elif isinstance(obj, Event) and field == 'starting_time':
+                    obj_val = obj.getStarting_time()
+                elif isinstance(obj, Event) and field == 'alarm':
+                    obj_val = obj.getAlarm()
+                else:
+                    return False # Field doesn't match object type
+                
+                try:
+                    if field == 'alarm': # Time format HH:MM
+                        fmt = "%H:%M"
+                        obj_dt = datetime.strptime(obj_val, fmt).time()
+                        val_dt = datetime.strptime(val, fmt).time()
+                    else: # Date format DD/MM/YYYY
+                        fmt = "%d/%m/%Y"
+                        obj_dt = datetime.strptime(obj_val, fmt).date()
+                        val_dt = datetime.strptime(val, fmt).date()
+                        
+                    if op == '<': return obj_dt < val_dt
+                    if op == '>': return obj_dt > val_dt
+                    if op == '=': return obj_dt == val_dt
+                except ValueError:
+                    return False # Format error
+                break # Stop checking other fields once matched
 
-        if found:
-            print("target found:")
-            y.printing()
-            return
+    # Standard String search across all fields
+    strings_to_check = []
+    if isinstance(obj, Contact):
+        strings_to_check = [obj.getName(), obj.getAddress(), obj.getMobile_number()]
+    elif isinstance(obj, Task):
+        strings_to_check = [obj.getTask_name(), obj.getDescription(), obj.getDeadline()]
+    elif isinstance(obj, Event):
+        strings_to_check = [obj.getEvent_name(), obj.getDescription(), obj.getStarting_time(), obj.getAlarm()]
+    elif isinstance(obj, PlainText):
+        strings_to_check = [obj.getText_name(), obj.getContent()]
 
-    print("target not found!\n")
+    return any(condition.lower() in str(s).lower() for s in strings_to_check)
 
-def date_search(operator, date_str, dlist):
-    # search and compare date
-    #deadline_str = "12/10/2026"
-    for y in dlist.values():
-        if isinstance(y, Task):
-            dlist_date = datetime.strptime(y.getDeadline(), "%d/%m/%Y").date()
-            # 1. Convert string to a date object (format: Day/Month/Year -> %d/%m/%Y)
-            deadline_date = datetime.strptime(date_str, "%d/%m/%Y").date()
-            #today = date.today()
-            match operator:
-                case "<":
-                    if deadline_date < dlist_date:
-                        print("These tasks are overdue!")
-                        y.printing()
-                    else:
-                        print("No record found\n")
-                    return
-                case "=":
-                    if deadline_date == dlist_date:
-                        print("The deadline is today!")
-                        y.printing()
-                    else:
-                        print("No record found\n")
-                    return
-                case ">":
-                    if deadline_date > dlist_date:
-                        print("These tasks are upcoming.")
-                        y.printing()
-                    else:
-                        print("No record found\n")
-                    return
-                case _:
-                    print("Wrong operator\n")
-                    return
+def search_pir(query, dlist):
+    found_any = False
+    print("Search results:")
+    for name, obj in dlist.items():
+        # Evaluate OR logic (split by ||)
+        or_parts = query.split("||")
+        is_match = False
+        
+        for or_part in or_parts:
+            # Evaluate AND logic (split by &&)
+            and_parts = or_part.split("&&")
+            if all(evaluate_condition(obj, part.strip()) for part in and_parts):
+                is_match = True
+                break
+                
+        if is_match:
+            obj.printing()
+            found_any = True
+            
+    if not found_any:
+        print("target not found!\n")
 
-        else:
-            if isinstance(y, Event):
-                dlist_date = datetime.strptime(y.getStarting_time(), "%d/%m/%Y").date()
-                # 1. Convert string to a date object (format: Day/Month/Year -> %d/%m/%Y)
-                deadline_date = datetime.strptime(date_str, "%d/%m/%Y").date()
-                # today = date.today()
-                match operator:
-                    case "<":
-                        if  dlist_date < deadline_date:
-                            print("This task is overdue!")
-                            y.printing()
-                        else:
-                            print("No record found\n")
-                        return
-                    case "=":
-                        if deadline_date == dlist_date:
-                            print("The deadline is today!")
-                            y.printing()
-                        else:
-                            print("No record found\n")
-                        return
-                    case ">":
-                        if  dlist_date > deadline_date:
-                            print("The task is upcoming.")
-                            y.printing()
-                        else:
-                            print("No record found\n")
-                        return
-                    case _:
-                        print("wrong operator\n")
-                        return
-            else:
-                print("No Task or Event record in the file\n")
-                return
-
-def delete_target(target): ######need to create an error class to handle error from this function and class deleting()
-    try:
-        for x, y in dict_list.items():
-            if x == target:
-                y.deleting(target_file)
-                dict_list.pop(target)
-                return
+def delete_target(target):
+    if target in dict_list:
+        dict_list.pop(target)
+        save_all_to_file()
+        print("Deleting done\n")
+    else:
         print("no such record\n")
-
-    except Exception as e:
-        print("errors found", e,"\n")
 
 def command_handler(token):
     if not token:
@@ -261,35 +250,24 @@ def command_handler(token):
         return True
 
     try:
-        match token[0]:
+        match token[0].lower():
             case "create":
                 if not _need(2, "create <task|event|text|contact> ..."):
                     return
-                if token[1] == "task":
-                    if _need(5, "create task <name> <desc> <date>"):
-                        create_new_task(token[2], token[3], token[4])
-                    return
-                elif token[1] == "event":
-                    if _need(6, "create event <name> <desc> <date> <location>"):
-                        create_new_event(token[2], token[3], token[4], token[5])
-                    return
-                elif token[1] == "text":
-                    if _need(4, "create text <name> <content>"):
-                        create_new_plain(token[2], token[3])
-                    return
-                elif token[1] == "contact":
-                    if _need(5, "create contact <name> <address> <mobile>"):
-                        create_new_contact(token[2], token[3], token[4])
-                    return
-                return
+                if token[1] == "task" and _need(5, "create task <name> <desc> <deadline>"):
+                    create_new_task(token[2], token[4], token[3]) # Fixed order: Name, Deadline, Desc
+                elif token[1] == "event" and _need(6, "create event <name> <desc> <starting_time> <alarm>"):
+                    create_new_event(token[2], token[4], token[5], token[3]) # Fixed order
+                elif token[1] == "text" and _need(4, "create text <name> <content>"):
+                    create_new_plain(token[2], token[3])
+                elif token[1] == "contact" and _need(5, "create contact <name> <address> <mobile>"):
+                    create_new_contact(token[2], token[3], token[4])
 
             case "search":
-                if _need(2, "search <target>"):
-                    if token[1] != "date":
-                        searching(token[1], dict_list)
-                    elif _need(4, "search <day> <operator </=/> > <dd/mm/yyyy>"):
-                        date_search(token[2], token[3], dict_list)
-                return
+                if _need(2, "search <query>"):
+                    # Join tokens in case the user uses spaces in search query 
+                    query_str = " ".join(token[1:])
+                    search_pir(query_str, dict_list)
 
             case "print":
                 if not _need(2, "print <all|target>"):
@@ -298,46 +276,35 @@ def command_handler(token):
                     print_all(target_file)
                 else:
                     print_target(token[1], dict_list)
-                return
 
             case "delete":
                 if _need(2, "delete <target>"):
                     delete_target(token[1])
-                return
 
             case "update":
                 if not _need(3, "update <task|event|text|contact> <target> ..."):
                     return
-                if token[1] == "task":
-                    if _need(6, "update task <name> <new name> <new desc> <new date>"):
-                        delete_target(token[2])
-                        create_new_task(token[3], token[4], token[5])
-                        print("new task update\n")
+                target_name = token[2]
+                if target_name not in dict_list:
+                    print("Target not found.\n")
                     return
-                elif token[1] == "event":
-                    if _need(7, "update event <name> <new name> <new desc> <new date> <new location>"):
-                        delete_target(token[2])
-                        create_new_event(token[3], token[4], token[5], token[6])
-                        print("new event update\n")
-                    return
-                elif token[1] == "text":
-                    if _need(5, "update text <name> <new name> <new content>"):
-                        delete_target(token[2])
-                        create_new_plain(token[3], token[4])
-                        print("new text update\n")
-                    return
-                elif token[1] == "contact":
-                    if _need(6, "update contact <name> <new name> <new address> <new mobile>"):
-                        delete_target(token[2])
-                        create_new_contact(token[3], token[4], token[5])
-                        print("new contact update\n")
-                    return
-                return
+
+                if token[1] == "task" and _need(6, "update task <name> <new name> <new desc> <new deadline>"):
+                    delete_target(target_name)
+                    create_new_task(token[3], token[5], token[4]) # Fixed order
+                elif token[1] == "event" and _need(7, "update event <name> <new name> <new desc> <new starting_time> <new alarm>"):
+                    delete_target(target_name)
+                    create_new_event(token[3], token[5], token[6], token[4]) # Fixed order
+                elif token[1] == "text" and _need(5, "update text <name> <new name> <new content>"):
+                    delete_target(target_name)
+                    create_new_plain(token[3], token[4])
+                elif token[1] == "contact" and _need(6, "update contact <name> <new name> <new address> <new mobile>"):
+                    delete_target(target_name)
+                    create_new_contact(token[3], token[4], token[5])
 
             case "load":
-                if  _need(2, "load <target file>"):
+                if _need(2, "load <target file>"):
                     read_file(token[1])
-                return
 
             case "exit":
                 print("program exited\n")
@@ -349,18 +316,35 @@ def command_handler(token):
 
     except Exception as e:
         print("Errors found", e, "\n")
-        return
+
+# Create file if it doesn't exist, then load it
+try:
+    read_file(target_file)
+except Exception:
+    pass
 
 
-read_file(target_file)
+###################### Test Cases #########################
+if __name__ == "__main__":
+    # Create some test data
+    command_handler(["create", "event", "Meeting", "Discuss project", "20/10/2026", "10:00"])
+    command_handler(["create", "task", "Homework", "Finish math assignment", "12/10/2026"])
+    
+    print("\n--- Testing Advanced Search (US7) ---")
+    command_handler(["search", "Meeting", "||", "Homework"])
+    command_handler(["search", "deadline<12/12/2026"])
+    command_handler(["search", "alarm=10:00"])
+    command_handler(["search", "deadline < 12/12/2026", "&&", "math"])
+    
+    print("\n--- Testing Print All ---")
+    command_handler(["print", "all"])
 
-command_handler(["create", "event", "e1", "20/10/2026", "10/20/2026", "11111"])
-command_handler(["search","11111"])
-command_handler(["search", "22222"])
-#command_handler(["delete", "ccccc"]) good
-#command_handler(["delete", "t1"]) good
-command_handler(["search", "date", ">", "19/10/2026"])
-command_handler(["search", "date", "<", "19/10/2026"])
+    current_file = Path(__file__).resolve()
+    print(f"current file path: {current_file}")
 
+    search_dir = Path(".")
 
-######################test#########################
+    # 尋找資料夾下名為 "data.csv" 的檔案（* 代表任意字元）
+    # rglob 代表會連同子資料夾一起進去搜
+    for path in search_dir.rglob("myPIM.pim"):
+        print(f"found! absulote path: {path.resolve()}")  
