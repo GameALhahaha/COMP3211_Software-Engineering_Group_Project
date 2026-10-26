@@ -4,8 +4,3 @@ deadline: 20/10/2026
 alarm: 10/10/2026
 description: 11111
 
-Task:
-task name: t1
-deadline: 10/10/2026
-description: 22222
-

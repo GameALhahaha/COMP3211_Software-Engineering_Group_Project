@@ -175,7 +175,7 @@ def date_search(operator, date_str, dlist):
             # 1. Convert string to a date object (format: Day/Month/Year -> %d/%m/%Y)
             deadline_date = datetime.strptime(date_str, "%d/%m/%Y").date()
             #today = date.today()
-            match operator: #################bug##############
+            match operator:
                 case "<":
                     if deadline_date < dlist_date:
                         print("These tasks are overdue!")
@@ -236,11 +236,11 @@ def date_search(operator, date_str, dlist):
                 print("No Task or Event record in the file\n")
                 return
 
-def delete_target(target): ######need to create a error class to handle error from this function and class deleting()
+def delete_target(target): ######need to create an error class to handle error from this function and class deleting()
     try:
         for x, y in dict_list.items():
             if x == target:
-                y.deleting()
+                y.deleting(target_file)
                 dict_list.pop(target)
                 return
         print("no such record\n")
@@ -248,63 +248,99 @@ def delete_target(target): ######need to create a error class to handle error fr
     except Exception as e:
         print("errors found", e,"\n")
 
-def update_target(target, dlist):
-
 def command_handler(token):
     if not token:
         print("Empty command!\n")
         return
 
-    def _need(n, usage):            #########according this#########
+    def _need(n, usage):
         if len(token) < n:
-            print(f"Usage: {usage}\n")
+            print(f"wrong command!\nplease follow this structure : {usage}\n")
             return False
         return True
 
     try:
         match token[0]:
             case "create":
-                match token[1]:        ######change this shit to if elif#########
-                    case "task":
+                if not _need(2, "create <task|event|text|contact> ..."):
+                    return
+                if token[1] == "task":
+                    if _need(5, "create task <name> <desc> <date>"):
                         create_new_task(token[2], token[3], token[4])
-                        return
-                    case "event":
+                    return
+                elif token[1] == "event":
+                    if _need(6, "create event <name> <desc> <date> <location>"):
                         create_new_event(token[2], token[3], token[4], token[5])
-                        return
-                    case "text":
+                    return
+                elif token[1] == "text":
+                    if _need(4, "create text <name> <content>"):
                         create_new_plain(token[2], token[3])
-                        return
-                    case "contact":
+                    return
+                elif token[1] == "contact":
+                    if _need(5, "create contact <name> <address> <mobile>"):
                         create_new_contact(token[2], token[3], token[4])
-                        return
-                    case _:
-                        print("wrong command!\n")
-                        return
-            case "search":              ########need change########
-                searching(token[1], dict_list)
+                    return
                 return
+
+            case "search":
+                if _need(2, "search <target>"):
+                    searching(token[1], dict_list)
+                return
+
             case "print":
+                if not _need(2, "print <all|target>"):
+                    return
                 if token[1] == "all":
                     print_all(target_file)
                 else:
                     print_target(token[1], dict_list)
                 return
+
             case "delete":
-                delete_target(token[1])
+                if _need(2, "delete <target>"):
+                    delete_target(token[1])
+                return
+
+            case "update":
+                if not _need(3, "update <task|event|text|contact> <target> ..."):
+                    return
+                if token[1] == "task":
+                    if _need(6, "update task <name> <new name> <new desc> <new date>"):
+                        delete_target(token[2])
+                        create_new_task(token[3], token[4], token[5])
+                        print("new task update\n")
+                    return
+                elif token[1] == "event":
+                    if _need(7, "update event <name> <new name> <new desc> <new date> <new location>"):
+                        delete_target(token[2])
+                        create_new_event(token[3], token[4], token[5], token[6])
+                        print("new event update\n")
+                    return
+                elif token[1] == "text":
+                    if _need(5, "update text <name> <new name> <new content>"):
+                        delete_target(token[2])
+                        create_new_plain(token[3], token[4])
+                        print("new text update\n")
+                    return
+                elif token[1] == "contact":
+                    if _need(6, "update contact <name> <new name> <new address> <new mobile>"):
+                        delete_target(token[2])
+                        create_new_contact(token[3], token[4], token[5])
+                        print("new contact update\n")
+                    return
+                return
+
+            case "load":
+                if  _need(2, "load <target file>"):
+                    read_file(token[1])
                 return
             case _:
-                print("wrong command\n")
+                print("wrong command!\n")
                 return
+
     except Exception as e:
         print("Errors found", e, "\n")
-
-
-
-
-
-
-
-
+        return
 
 #c1 = str(input())
 #c2 = str(input())
@@ -314,10 +350,14 @@ def command_handler(token):
 #create_new_task(c.getTask_name(), c.getDeadline(), c.getDescription())
 read_file(target_file)
 #print_all(target_file)
-date_search("<", "20/10/2026", dict_list) ###why bug###
-searching("11111", dict_list)
+#date_search("<", "20/10/2026", dict_list) ###why bug###
+#searching("11111", dict_list)
 #ii = input()
 #c.deleting(target_file, c1, c2, c3)
+command_handler(["search","11111"])
+command_handler(["search", "22222"])
+command_handler(["delete", "ccccc"])
+command_handler(["delete", "t1"])
 
 
 ######################test#########################

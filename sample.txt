@@ -12,6 +12,9 @@ delete "target name"
 
 load "target file"
 
-update "target name"
+update task "target name" 1 2 3
+update event "target name" 1 2 3 4
+update text "target name" 1 2
+update contact "target name" 1 2 3
 
 quit
