@@ -18,7 +18,7 @@ class Contact:
         self.mobile_number = mobile_number
 
     def printing(self):
-        print("Contact:", "\n"
+        print("Contact:\n"
               "name:", self.name, "\n",
               "address:", self.address, "\n",
               "mobile number:", self.mobile_number, "\n")

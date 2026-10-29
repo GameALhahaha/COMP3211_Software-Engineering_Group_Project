@@ -4,16 +4,11 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="beabb1dc-a3d2-42c1-8612-4637dd264d56" name="Changes" comment="v0.13">
-      <change afterPath="$PROJECT_DIR$/myPIM.pim" afterDir="false" />
+    <list default="true" id="beabb1dc-a3d2-42c1-8612-4637dd264d56" name="Changes" comment="v0.14">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/contact.py" beforeDir="false" afterPath="$PROJECT_DIR$/contact.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/controller.py" beforeDir="false" afterPath="$PROJECT_DIR$/controller.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/event.py" beforeDir="false" afterPath="$PROJECT_DIR$/event.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/plainText.py" beforeDir="false" afterPath="$PROJECT_DIR$/plainText.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sample.pim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/sample.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/task.py" beforeDir="false" afterPath="$PROJECT_DIR$/task.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/myPIM.pim" beforeDir="false" afterPath="$PROJECT_DIR$/myPIM.pim" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -81,7 +76,8 @@
       <workItem from="1792633638093" duration="5668000" />
       <workItem from="1792990933977" duration="5077000" />
       <workItem from="1793002302574" duration="5195000" />
-      <workItem from="1793008170052" duration="1339000" />
+      <workItem from="1793008170052" duration="1489000" />
+      <workItem from="1793260337750" duration="5311000" />
     </task>
     <task id="LOCAL-00001" summary="v0.5">
       <option name="closed" value="true" />
@@ -131,7 +127,15 @@
       <option name="project" value="LOCAL" />
       <updated>1793004412454</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="v0.14">
+      <option name="closed" value="true" />
+      <created>1793009533697</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1793009533697</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -155,10 +159,11 @@
     <MESSAGE value="v0.10&#10;(successfully implement deleting(), but have bugs on date_searching )" />
     <MESSAGE value="v0.12&#10;(need change the date_search())&#10;(continue the coding on command_handler())&#10;(contact may need big change)" />
     <MESSAGE value="v0.13" />
-    <option name="LAST_COMMIT_MESSAGE" value="v0.13" />
+    <MESSAGE value="v0.14" />
+    <option name="LAST_COMMIT_MESSAGE" value="v0.14" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/COMP3211_Group_Project$controller.coverage" NAME="controller Coverage Results" MODIFIED="1793004376754" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/COMP3211_Group_Project$controller.coverage" NAME="controller Coverage Results" MODIFIED="1793266028016" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/COMP3211_Group_Project$main_.coverage" NAME="main. Coverage Results" MODIFIED="1792636666980" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

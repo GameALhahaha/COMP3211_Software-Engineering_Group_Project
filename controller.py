@@ -30,7 +30,13 @@ def print_target(target, dlist):
             return
     print("no such record\n")
 
-dict_list = {}            
+def print_key(dlist):
+    print("result:\n")
+    for x in dlist.keys():
+        print(x)
+    print("\n")
+
+dict_list = {}
 target_file = "myPIM.pim"
 
 def save_all_to_file():
@@ -270,10 +276,14 @@ def command_handler(token):
                     search_pir(query_str, dict_list)
 
             case "print":
-                if not _need(2, "print <all|target>"):
+                if not _need(2, "print <all|key|target>"):
                     return
                 if token[1] == "all":
                     print_all(target_file)
+                    return
+                if token[1] == "key":
+                    print_key(dict_list)
+                    return
                 else:
                     print_target(token[1], dict_list)
 
@@ -310,6 +320,21 @@ def command_handler(token):
                 print("program exited\n")
                 sys.exit(0)
 
+            case "man":
+                print("#########Manual##########\n"
+                      "These are the commands' structures:\n"
+                      "create task <name> <desc> <deadline>\n"
+                      "create event <name> <desc> <starting_time> <alarm>\n"
+                      "create text <name> <content>\n"
+                      "create contact <name> <address> <mobile>\n"
+                      "search <query>\n"
+                      "print <all|key|target>\n"
+                      "delete <target>\n"
+                      "update <task|event|text|contact> <target> ...\n"
+                      "load <target file>\n"
+                      "exit\n"
+                      "#######Manual End#######\n")
+
             case _:
                 print("wrong command!\n")
                 return
@@ -335,16 +360,50 @@ if __name__ == "__main__":
     command_handler(["search", "deadline<12/12/2026"])
     command_handler(["search", "alarm=10:00"])
     command_handler(["search", "deadline < 12/12/2026", "&&", "math"])
+    command_handler(["search", "!", "Meeting"])
     
     print("\n--- Testing Print All ---")
     command_handler(["print", "all"])
+    command_handler(["man"])
 
+"""
     current_file = Path(__file__).resolve()
     print(f"current file path: {current_file}")
 
     search_dir = Path(".")
 
-    # 尋找資料夾下名為 "data.csv" 的檔案（* 代表任意字元）
-    # rglob 代表會連同子資料夾一起進去搜
     for path in search_dir.rglob("myPIM.pim"):
-        print(f"found! absulote path: {path.resolve()}")  
+        print(f"found! absulote path: {path.resolve()}")
+"""
+
+###################### Test Cases #########################
+if __name__ == "__main__":
+    # Create some test data
+    command_handler(["create", "event", "Meeting", "Discuss project", "20/10/2026", "10:00"])
+    command_handler(["create", "task", "Homework", "Finish math assignment", "12/10/2026"])
+
+    print("\n--- Testing Advanced Search (US7) ---")
+    command_handler(["search", "Meeting", "||", "Homework"])
+    command_handler(["search", "deadline<12/12/2026"])
+    command_handler(["search", "alarm=10:00"])
+    command_handler(["search", "deadline < 12/12/2026", "&&", "math"])
+    command_handler(["search", "!", "Meeting"])
+
+    print("\n--- Testing Print All ---")
+    command_handler(["print", "all"])
+    command_handler(["man"])
+
+    """
+    current_file = Path(__file__).resolve()
+    print(f"current file path: {current_file}")
+
+    search_dir = Path(".")
+
+    for path in search_dir.rglob("myPIM.pim"):
+        print(f"found! absulote path: {path.resolve()}")
+    """
+    while True:
+            typed_command = input("command: ").split()
+            if not typed_command:           # user pressed Enter
+                continue
+            command_handler(typed_command)          ########need to fix bug on detecting user input as "this is a text" is not consider as one whole string####

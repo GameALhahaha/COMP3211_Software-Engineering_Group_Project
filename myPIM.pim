@@ -1,0 +1,15 @@
+Event:
+event name: Meeting
+starting time: 20/10/2026
+alarm: 10:00
+description: Discuss project
+
+Task:
+task name: Homework
+deadline: 12/10/2026
+description: Finish math assignment
+
+Text:
+text name: text1
+content: "this
+
