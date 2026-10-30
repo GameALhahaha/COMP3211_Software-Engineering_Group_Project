@@ -1,0 +1,18 @@
+#########Manual##########
+
+These are the commands' structures:
+##(use "" as one element)##
+
+man
+create task <name> <desc> <deadline>
+create event <name> <desc> <starting_time> <alarm>
+create text <name> <content>
+create contact <name> <address> <mobile>
+search <query>
+print <all|key|target>
+delete <target>
+update <task|event|text|contact> <target> ...
+load <target file>
+exit
+
+#######Manual End#######
