@@ -1,6 +1,7 @@
 import contact, event, plainText, task
 from datetime import datetime, date
 import sys
+import shlex
 from pathlib import Path
 
 from contact import Contact
@@ -351,49 +352,24 @@ except Exception:
 
 ###################### Test Cases #########################
 if __name__ == "__main__":
-    # Create some test data
-    command_handler(["create", "event", "Meeting", "Discuss project", "20/10/2026", "10:00"])
-    command_handler(["create", "task", "Homework", "Finish math assignment", "12/10/2026"])
-    
-    print("\n--- Testing Advanced Search (US7) ---")
-    command_handler(["search", "Meeting", "||", "Homework"])
-    command_handler(["search", "deadline<12/12/2026"])
-    command_handler(["search", "alarm=10:00"])
-    command_handler(["search", "deadline < 12/12/2026", "&&", "math"])
-    command_handler(["search", "!", "Meeting"])
-    
-    print("\n--- Testing Print All ---")
-    command_handler(["print", "all"])
-    command_handler(["man"])
-
-"""
-    current_file = Path(__file__).resolve()
-    print(f"current file path: {current_file}")
-
-    search_dir = Path(".")
-
-    for path in search_dir.rglob("myPIM.pim"):
-        print(f"found! absulote path: {path.resolve()}")
-"""
-
-###################### Test Cases #########################
-if __name__ == "__main__":
-    # Create some test data
-    command_handler(["create", "event", "Meeting", "Discuss project", "20/10/2026", "10:00"])
-    command_handler(["create", "task", "Homework", "Finish math assignment", "12/10/2026"])
-
-    print("\n--- Testing Advanced Search (US7) ---")
-    command_handler(["search", "Meeting", "||", "Homework"])
-    command_handler(["search", "deadline<12/12/2026"])
-    command_handler(["search", "alarm=10:00"])
-    command_handler(["search", "deadline < 12/12/2026", "&&", "math"])
-    command_handler(["search", "!", "Meeting"])
-
-    print("\n--- Testing Print All ---")
-    command_handler(["print", "all"])
-    command_handler(["man"])
-
     """
+    
+    # Create some test data
+    command_handler(["create", "event", "Meeting", "Discuss project", "20/10/2026", "10:00"])
+    command_handler(["create", "task", "Homework", "Finish math assignment", "12/10/2026"])
+    
+    print("\n--- Testing Advanced Search (US7) ---")
+    command_handler(["search", "Meeting", "||", "Homework"])
+    command_handler(["search", "deadline<12/12/2026"])
+    command_handler(["search", "alarm=10:00"])
+    command_handler(["search", "deadline < 12/12/2026", "&&", "math"])
+    command_handler(["search", "!", "Meeting"])
+    
+    print("\n--- Testing Print All ---")
+    command_handler(["print", "all"])
+    command_handler(["man"])
+
+
     current_file = Path(__file__).resolve()
     print(f"current file path: {current_file}")
 
@@ -403,7 +379,8 @@ if __name__ == "__main__":
         print(f"found! absulote path: {path.resolve()}")
     """
     while True:
-            typed_command = input("command: ").split()
+            typed_command = input("command: ")
             if not typed_command:           # user pressed Enter
                 continue
-            command_handler(typed_command)          ########need to fix bug on detecting user input as "this is a text" is not consider as one whole string####
+            command_list = shlex.split(typed_command)
+            command_handler(command_list)          ########need to fix bug on detecting user input as "this is a text" is not consider as one whole string####
