@@ -1,3 +1,6 @@
+import json
+
+
 class Event:
     event_name = ""
     description = ""
@@ -34,10 +37,10 @@ class Event:
     def writing(self, target_file, event_name, starting_time, alarm, description):
         with open(target_file, "a") as f:
             f.write("Event:\n" +
-                    "event name: " + event_name + "\n" +
-                    "starting time: " + starting_time + "\n" +
-                    "alarm: " + alarm + "\n" +
-                    "description: " + description + "\n\n")
+                    "event name: " + json.dumps(event_name) + "\n" +
+                    "starting time: " + json.dumps(starting_time) + "\n" +
+                    "alarm: " + json.dumps(alarm) + "\n" +
+                    "description: " + json.dumps(description) + "\n\n")
 
     def deleting(self, target_file):
         pass

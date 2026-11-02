@@ -1,3 +1,6 @@
+import json
+
+
 class Task:
     task_name = ""
     description = ""
@@ -28,9 +31,9 @@ class Task:
     def writing(self, target_file, task_name, deadline, description):
         with open(target_file, "a") as f:
             f.write("Task:\n" +
-                    "task name: " + task_name + "\n" +
-                    "deadline: " + deadline + "\n" +
-                    "description: " + description + "\n\n")
+                    "task name: " + json.dumps(task_name) + "\n" +
+                    "deadline: " + json.dumps(deadline) + "\n" +
+                    "description: " + json.dumps(description) + "\n\n")
 
     def deleting(self, target_file):
         pass

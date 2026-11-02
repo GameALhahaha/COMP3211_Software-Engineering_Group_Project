@@ -1,3 +1,6 @@
+import json
+
+
 class Contact:
     name = ""
     address = ""
@@ -31,9 +34,9 @@ class Contact:
     def writing(self, target_file, name, address, mobile_number):
         with open(target_file, "a") as f:
             f.write("Contact:\n" +
-                    "name: " + name + "\n" +
-                    "address: " + address + "\n" +
-                    "mobile number: " + mobile_number + "\n\n")
+                    "name: " + json.dumps(name) + "\n" +
+                    "address: " + json.dumps(address) + "\n" +
+                    "mobile number: " + json.dumps(mobile_number) + "\n\n")
 
     def deleting(self, target_file):
         pass 

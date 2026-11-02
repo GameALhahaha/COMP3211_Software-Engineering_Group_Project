@@ -1,4 +1,5 @@
 import os
+import json
 import shlex
 from datetime import datetime
 
@@ -51,12 +52,13 @@ class PimManager:
         return target
 
     def save_as(self, filename):
+        if filename != self.current_file and os.path.exists(filename):
+            print(f"{filename} already exists; use 'use {filename}' to open it instead.")
+            return None
         self.current_file = filename
         return self.save(filename)
 
     def load(self, filename):
-        self.records = {}
-        self.current_file = filename
         try:
             with open(filename, "r", encoding="utf-8") as f:
                 content = f.read()
@@ -66,6 +68,8 @@ class PimManager:
             print(f"cannot read {filename}: {e}")
             return False
 
+        records = {}
+        categories = {"Contact", "Event", "Text", "PlainText", "Task"}
         for block in content.strip().split("\n\n"):
             block = block.strip()
             if not block:
@@ -76,28 +80,39 @@ class PimManager:
                 if not line or ":" not in line:
                     continue
                 key, value = line.split(":", 1)
-                if value == "":
-                    obj["_category"] = line.replace(":", "").strip()
+                key = key.strip()
+                value = value.strip()
+                if value.startswith('"') and value.endswith('"'):
+                    try:
+                        decoded = json.loads(value)
+                        if isinstance(decoded, str):
+                            value = decoded
+                    except json.JSONDecodeError:
+                        pass
+                if key in categories and not value:
+                    obj["_category"] = key
                 else:
-                    obj[key.strip()] = value.strip()
+                    obj[key] = value
             if "_category" not in obj:
                 continue
             cat = obj["_category"]
             if cat == "Contact":
                 name = obj.get("name", "")
-                self.records[name] = Contact(name, obj.get("address", ""),
-                                             obj.get("mobile number", ""))
+                records[name] = Contact(name, obj.get("address", ""),
+                                        obj.get("mobile number", ""))
             elif cat == "Event":
                 name = obj.get("event name", "")
-                self.records[name] = Event(name, obj.get("starting time", ""),
-                                           obj.get("alarm", ""), obj.get("description", ""))
+                records[name] = Event(name, obj.get("starting time", ""),
+                                      obj.get("alarm", ""), obj.get("description", ""))
             elif cat in ("Text", "PlainText"):
                 name = obj.get("text name", "")
-                self.records[name] = PlainText(name, obj.get("content", ""))
+                records[name] = PlainText(name, obj.get("content", ""))
             elif cat == "Task":
                 name = obj.get("task name", "")
-                self.records[name] = Task(name, obj.get("deadline", ""),
-                                          obj.get("description", ""))
+                records[name] = Task(name, obj.get("deadline", ""),
+                                     obj.get("description", ""))
+        self.records = records
+        self.current_file = filename
         return True
 
     def new_file(self, filename):
@@ -439,16 +454,17 @@ class PimManager:
             if len(tokens) < 2:
                 print("usage: use <file.pim>")
             else:
-                self.load(tokens[1])
-                print(f"switched to: {self.current_file}")
+                if self.load(tokens[1]):
+                    print(f"switched to: {self.current_file}")
+                else:
+                    print(f"could not open: {tokens[1]}")
         elif cmd == "save":
             self.save()
             print(f"saved to: {self.current_file}")
         elif cmd == "saveas":
             if len(tokens) < 2:
                 print("usage: saveas <file.pim>")
-            else:
-                self.save_as(tokens[1])
+            elif self.save_as(tokens[1]):
                 print(f"saved to: {self.current_file}")
         elif cmd == "create":
             if len(tokens) < 2:

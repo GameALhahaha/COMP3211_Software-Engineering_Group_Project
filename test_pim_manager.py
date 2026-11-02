@@ -163,6 +163,44 @@ class TestPimManager(unittest.TestCase):
         pm = PimManager("does_not_exist.pim")
         self.assertEqual(pm.records, {})
 
+    def test_load_nonexistent_file_preserves_current_state(self):
+        self.pm.create_text("note", "keep")
+        self.pm.save()
+        self.assertFalse(self.pm.load("does_not_exist.pim"))
+        self.assertEqual(self.pm.current_file, "test.pim")
+        self.assertIn("note", self.pm.records)
+
+    def test_save_as_refuses_existing_file(self):
+        self.pm.create_text("note", "keep")
+        self.pm.save()
+        with open("existing.pim", "w", encoding="utf-8") as f:
+            f.write("original")
+        self.assertIsNone(self.pm.save_as("existing.pim"))
+        self.assertEqual(self.pm.current_file, "test.pim")
+        with open("existing.pim", encoding="utf-8") as f:
+            self.assertEqual(f.read(), "original")
+
+    def test_save_as_allows_current_file(self):
+        self.pm.create_text("note", "keep")
+        self.pm.save()
+        self.assertEqual(self.pm.save_as("test.pim"), "test.pim")
+        reloaded = PimManager("test.pim")
+        self.assertEqual(reloaded.records["note"].getContent(), "keep")
+
+    def test_empty_fields_round_trip(self):
+        self.pm.create_text("note", "")
+        self.pm.save()
+        reloaded = PimManager("test.pim")
+        self.assertIn("note", reloaded.records)
+        self.assertEqual(reloaded.records["note"].getContent(), "")
+
+    def test_multiline_fields_round_trip(self):
+        content = "line 1\nline 2"
+        self.pm.create_text("note", content)
+        self.pm.save()
+        loaded = PimManager("test.pim")
+        self.assertEqual(loaded.records["note"].getContent(), content)
+
     def test_multi_file_separation(self):
         self.pm.create_text("noteA", "hello")
         self.pm.save_as("work.pim")

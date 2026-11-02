@@ -1,3 +1,6 @@
+import json
+
+
 class PlainText:
     text_name = ""
     content = ""
@@ -18,8 +21,8 @@ class PlainText:
     def writing(self, target_file, text_name, content):
         with open(target_file, "a") as f:
             f.write("Text:\n" +
-                    "text name: " + text_name + "\n" +
-                    "content: " + content + "\n\n")
+                    "text name: " + json.dumps(text_name) + "\n" +
+                    "content: " + json.dumps(content) + "\n\n")
 
     def deleting(self, target_file):
         pass
