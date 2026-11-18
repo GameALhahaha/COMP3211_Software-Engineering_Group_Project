@@ -1,15 +1,20 @@
 Event:
-event name: Meeting
-starting time: 20/10/2026
-alarm: 10:00
-description: Discuss project
+event name: "Meeting"
+starting time: "20/10/2026"
+alarm: "10:00"
+description: "Discuss project"
 
 Task:
-task name: Homework
-deadline: 12/10/2026
-description: Finish math assignment
+task name: "Homework"
+deadline: "12/10/2026"
+description: "Finish math assignment"
 
 Text:
-text name: text1
-content: this is text 1
+text name: "text1"
+content: "this is text 1"
+
+Task:
+task name: "task1"
+deadline: "this is task1"
+description: "2/11/2026"
 

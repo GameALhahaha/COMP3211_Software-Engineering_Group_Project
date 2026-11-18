@@ -3,16 +3,35 @@
 These are the commands' structures:
 ##(use "" as one element)##
 
-man
-create task <name> <desc> <deadline>
-create event <name> <desc> <starting_time> <alarm>
-create text <name> <content>
-create contact <name> <address> <mobile>
-search <query>
-print <all|key|target>
-delete <target>
-update <task|event|text|contact> <target> ...
-load <target file>
-exit
+1.create task <name> <desc> <deadline>【Function: create a new task.】
+2.create event <name> <desc> <starting_time> <alarm> 【Functions: create a new event.】
+3.create text <name> <content>  【Functions: create a new text 】
+4.create contact <name> <address> <mobile> 【Functions: create a new contact】
+5.search <query>【Functions: search the specific information】
+6.print <all|key|target> 【Functions: print the specific information】
+7.delete <target>  【Functions: delete a target with its specific name main current file. 】
+8update task <name> <new name> <new desc> <new deadline> 【Functions: update the information】
+9update event <name> <new name> <new desc> <new starting_time> <new alarm> 【Functions: update the information】
+10update text <name> <new name> <new content> 【Functions: update the information】
+11.update contact <name> <new name> <new address> <new mobile>【Functions: update the information】
+
+--- File management ---
+new <file.pim>       【Functions:  create a new empty .pim file and switch to it】
+use <file.pim>       【Functions:  switch to an existing .pim file】
+save                 【Functions:  save records to the current file】
+saveas <file.pim>    【Functions:  save records to a new file and switch to it】
+list                 【Functions:  list all .pim files in this directory】
+current              【Functions:  show the current file】
+man                  【Functions:  show this manual】
+exit                【Functions:   save and exit 】
+
+
+--- Error occur ---
+If there are any command invalid in the system, it will show the correct usage.
+
+--- Interpret the output ---
+Every output will be text, each special word should be interpret by human, because all the elements are string.
+For example, after create a task, the deadline could be "11/11/2026"   or "11112026" , user need to interpret the 
+information to what they need.
 
 #######Manual End#######
