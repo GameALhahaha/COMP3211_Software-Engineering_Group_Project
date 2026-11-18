@@ -1,20 +1,21 @@
-Event:
-event name: "Meeting"
-starting time: "20/10/2026"
-alarm: "10:00"
-description: "Discuss project"
-
-Task:
-task name: "Homework"
-deadline: "12/10/2026"
-description: "Finish math assignment"
-
-Text:
-text name: "text1"
-content: "this is text 1"
-
 Task:
 task name: "task1"
-deadline: "this is task1"
-description: "2/11/2026"
+deadline: "18/11/2026"
+description: "this is task 1"
+
+Event:
+event name: "event1"
+starting time: "20/11/2026"
+alarm: "22:00"
+description: "this is event 1"
+
+Task:
+task name: "task2"
+deadline: "21/11/2026"
+description: "this is task 2, hello"
+
+Contact:
+name: "Andy"
+address: "hk"
+mobile number: "12345678"
 
